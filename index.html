@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, glassmorphic quiz app for mastering HTML, CSS, and JavaScript.">
+    <title>WebQuest | Web Dev Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#F8FAFC] min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden font-['Inter']">
+
+    <!-- Ambient Background Animated Blobs -->
+    <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+            class="blob-1 absolute w-[300px] h-[300px] rounded-full bg-emerald-200/40 filter blur-[80px] md:w-[500px] md:h-[500px]">
+        </div>
+        <div
+            class="blob-2 absolute w-[350px] h-[350px] rounded-full bg-teal-200/35 filter blur-[90px] md:w-[600px] md:h-[600px]">
+        </div>
+        <div
+            class="blob-3 absolute w-[250px] h-[250px] rounded-full bg-indigo-100/40 filter blur-[70px] md:w-[450px] md:h-[450px]">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 text-center select-none animate-[fadeIn_0.6s_ease-out]">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-2 font-['Outfit']">
+            Web<span class="text-emerald-500 transition-all duration-300 hover:text-emerald-600">Quest</span>
+        </h1>
+        <p class="text-gray-500 font-medium text-sm md:text-base tracking-wide uppercase">Master HTML, CSS & JavaScript
+        </p>
+    </header>
+
+    <!-- Quiz Main Container -->
+    <main
+        class="quiz-container bg-white/70 backdrop-blur-xl border border-white/50 rounded-3xl shadow-xl shadow-slate-200/40 p-6 md:p-10 relative overflow-hidden transition-all duration-300 flex flex-col justify-between">
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="flex flex-col justify-between h-full min-h-[420px]">
+            <div>
+                <!-- Timer Bar Container -->
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-100/50">
+                    <div id="timer-bar"
+                        class="timer-bar h-full rounded-r-full transition-all duration-1000 ease-linear"></div>
+                </div>
+
+                <!-- Progress & Info -->
+                <div class="flex justify-between items-center mb-6 mt-2 select-none">
+                    <span id="progress-text"
+                        class="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1.5 rounded-full">
+                        Question 1 of 10
+                    </span>
+                    <span id="timer-text"
+                        class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full transition-colors duration-300">
+                        15s TIMER
+                    </span>
+                </div>
+
+                <!-- Question -->
+                <h2 id="question"
+                    class="text-xl md:text-2xl font-bold text-slate-800 leading-snug mb-8 font-['Outfit']">
+                    Loading question...
+                </h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 gap-3.5 mt-auto">
+                <!-- Buttons will be injected here -->
+            </div>
+        </div>
+
+        <!-- Result Screen (Hidden by default) -->
+        <div id="result-screen" class="hidden text-center py-6 animate-[fadeInScale_0.5s_ease-out_forwards]">
+            <div class="mb-6">
+                <!-- Circular Score Ring -->
+                <div class="relative inline-flex items-center justify-center mb-6">
+                    <svg class="w-32 h-32 transform -rotate-90">
+                        <circle class="text-slate-100" stroke-width="8" stroke="currentColor" fill="transparent" r="54"
+                            cx="64" cy="64" />
+                        <circle id="score-ring" class="text-emerald-500 transition-all duration-1000 ease-out"
+                            stroke-width="8" stroke-dasharray="339.3" stroke-dashoffset="339.3" stroke-linecap="round"
+                            stroke="currentColor" fill="transparent" r="54" cx="64" cy="64" />
+                    </svg>
+                    <div id="final-score" class="absolute text-3xl font-extrabold text-slate-800 font-['Outfit']">0%
+                    </div>
+                </div>
+
+                <h2 class="text-3xl font-bold text-slate-900 mb-2 font-['Outfit']">Quiz Completed!</h2>
+                <p class="text-slate-500 text-sm font-medium">Here's how you performed on WebQuest</p>
+            </div>
+
+            <div class="mb-8">
+                <p id="feedback-msg"
+                    class="text-lg font-semibold text-slate-700 bg-slate-50 inline-block px-5 py-2.5 rounded-2xl border border-slate-100 shadow-sm">
+                    Great effort!
+                </p>
+            </div>
+
+            <button id="restart-btn"
+                class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-200 shadow-lg shadow-emerald-200 hover:shadow-xl hover:shadow-emerald-300/40 active:scale-[0.98] font-['Outfit'] text-lg">
+                Try Again
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-slate-400 text-xs tracking-wider select-none font-medium text-center uppercase">
+        &copy; 2026 WebQuest Learning. Built by OBA.Dev.
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
